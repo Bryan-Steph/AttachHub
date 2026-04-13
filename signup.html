@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account — AttachHub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{
+  --bg:#060B16;--bg2:#0B1221;--surf:#101A2E;--surf2:#172236;
+  --bdr:rgba(255,255,255,0.07);--bdr2:rgba(255,255,255,0.13);
+  --blue:#3B82F6;--blue-d:rgba(59,130,246,0.08);--blue-g:rgba(59,130,246,0.18);--blue-b:rgba(59,130,246,0.3);
+  --green:#10B981;--green-d:rgba(16,185,129,0.08);--green-b:rgba(16,185,129,0.25);
+  --amber:#F59E0B;--ambd:rgba(245,158,11,0.1);--ambb:rgba(245,158,11,0.25);
+  --w:#EEF4FF;--w2:#8BA4C8;--dim:#4E6580;--dim2:#233040;
+  --fh:'Syne',sans-serif;--fb:'Plus Jakarta Sans',sans-serif;--fm:'DM Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--fb);background:var(--bg);color:var(--w);line-height:1.65;min-height:100vh;display:flex;overflow-x:hidden;}
+a{text-decoration:none;}
+
+/* LEFT PANEL */
+.left{width:42%;min-height:100vh;background:var(--bg2);border-right:1px solid var(--bdr);padding:40px 48px;display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;overflow-y:auto;}
+.l-logo{font-family:var(--fh);font-size:22px;font-weight:800;display:flex;align-items:center;gap:2px;margin-bottom:48px;}
+.l-logo a{color:var(--w);}
+.l-logo .dot{color:var(--blue);}
+.l-title{font-family:var(--fh);font-size:clamp(28px,3vw,42px);font-weight:800;line-height:1.1;margin-bottom:12px;}
+.l-sub{font-size:14px;color:var(--w2);line-height:1.8;margin-bottom:36px;}
+.trust-items{display:flex;flex-direction:column;gap:14px;margin-bottom:40px;}
+.trust-item{display:flex;align-items:flex-start;gap:13px;}
+.trust-icon{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.ti-blue{background:var(--blue-d);border:1px solid var(--blue-g);color:var(--blue);}
+.ti-green{background:var(--green-d);border:1px solid var(--green-b);color:var(--green);}
+.ti-amber{background:var(--ambd);border:1px solid var(--ambb);color:var(--amber);}
+.trust-body .tt{font-weight:700;font-size:13.5px;margin-bottom:2px;}
+.trust-body .td{font-size:12.5px;color:var(--dim);line-height:1.55;}
+.l-bottom{margin-top:auto;padding-top:30px;border-top:1px solid var(--bdr);}
+.social-proof{display:flex;align-items:center;gap:14px;}
+.sp-avatars{display:flex;}
+.sp-av{width:34px;height:34px;border-radius:50%;border:2px solid var(--bg2);margin-left:-8px;display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-size:10px;font-weight:700;}
+.sp-av:first-child{margin-left:0;}
+.sp-text{font-size:12.5px;color:var(--w2);line-height:1.5;}
+.sp-text strong{color:var(--w);}
+.l-bg{position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse at 90% 10%,rgba(59,130,246,.06) 0%,transparent 55%),radial-gradient(ellipse at 10% 90%,rgba(16,185,129,.04) 0%,transparent 50%);pointer-events:none;z-index:0;}
+.left>*:not(.l-bg){position:relative;z-index:1;}
+@media(max-width:1024px){.left{display:none;}}
+
+/* RIGHT PANEL — FORM */
+.right{margin-left:42%;flex:1;min-height:100vh;display:flex;align-items:flex-start;justify-content:center;padding:60px 48px 80px;}
+@media(max-width:1024px){.right{margin-left:0;padding:40px 20px 60px;}}
+.form-wrap{width:100%;max-width:480px;}
+
+/* Steps indicator */
+.steps-indicator{display:flex;align-items:center;gap:0;margin-bottom:36px;}
+.step-dot{display:flex;align-items:center;gap:8px;}
+.s-circle{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:11px;font-weight:700;transition:all .3s;flex-shrink:0;}
+.s-active{background:var(--blue);color:#fff;box-shadow:0 0 14px rgba(59,130,246,.35);}
+.s-done{background:var(--green);color:#fff;}
+.s-pending{background:var(--surf);border:1px solid var(--bdr2);color:var(--dim);}
+.s-label{font-size:11px;color:var(--dim);font-family:var(--fm);white-space:nowrap;}
+.s-label.active{color:var(--w);}
+.s-line{flex:1;height:1px;background:var(--bdr);margin:0 10px;}
+.s-line.done{background:var(--green);}
+
+/* Form header */
+.form-header{margin-bottom:28px;}
+.fh-tag{font-family:var(--fm);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--blue);margin-bottom:8px;}
+.fh-title{font-family:var(--fh);font-size:clamp(22px,3vw,32px);font-weight:800;margin-bottom:6px;}
+.fh-sub{font-size:13.5px;color:var(--w2);line-height:1.7;}
+
+/* Role selector */
+.role-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:28px;}
+.role-card{background:var(--surf);border:2px solid var(--bdr);border-radius:16px;padding:18px 20px;cursor:pointer;transition:all .3s;display:flex;align-items:center;gap:16px;}
+.role-card:hover{border-color:var(--bdr2);}
+.role-card.selected{border-color:var(--blue);background:rgba(59,130,246,.05);}
+.role-card.selected.green{border-color:var(--green);background:rgba(16,185,129,.05);}
+.role-card.selected.amber{border-color:var(--amber);background:rgba(245,158,11,.05);}
+.rc-icon{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;transition:all .3s;}
+.rc-i-blue{background:var(--blue-d);border:1px solid var(--blue-g);color:var(--blue);}
+.rc-i-green{background:var(--green-d);border:1px solid var(--green-b);color:var(--green);}
+.rc-i-amber{background:var(--ambd);border:1px solid var(--ambb);color:var(--amber);}
+.role-card.selected .rc-icon{transform:scale(1.08);}
+.rc-body{flex:1;}
+.rc-name{font-family:var(--fh);font-size:16px;font-weight:700;margin-bottom:3px;}
+.rc-desc{font-size:12.5px;color:var(--dim);line-height:1.5;}
+.rc-check{width:20px;height:20px;border-radius:50%;border:2px solid var(--bdr2);display:flex;align-items:center;justify-content:center;transition:all .3s;flex-shrink:0;}
+.role-card.selected .rc-check{background:var(--blue);border-color:var(--blue);color:#fff;font-size:10px;}
+.role-card.selected.green .rc-check{background:var(--green);border-color:var(--green);}
+.role-card.selected.amber .rc-check{background:var(--amber);border-color:var(--amber);}
+
+/* Role description box */
+.role-desc-box{background:var(--blue-d);border:1px solid var(--blue-g);border-radius:12px;padding:14px 16px;margin-bottom:24px;display:none;}
+.role-desc-box.visible{display:block;}
+.rdb-title{font-family:var(--fm);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin-bottom:8px;}
+.rdb-list{list-style:none;display:flex;flex-direction:column;gap:6px;}
+.rdb-list li{font-size:12.5px;color:var(--w2);display:flex;gap:8px;line-height:1.5;}
+.rdb-list li::before{content:'▸';color:var(--blue);font-size:9px;flex-shrink:0;margin-top:2px;}
+
+/* Form fields */
+.form-section{display:none;}
+.form-section.active{display:block;}
+.form-group{margin-bottom:16px;}
+.form-label{font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);font-family:var(--fm);margin-bottom:7px;display:block;}
+.form-input,.form-select,.form-textarea{width:100%;background:var(--surf);border:1px solid var(--bdr2);border-radius:12px;padding:13px 16px;color:var(--w);font-family:var(--fb);font-size:14px;outline:none;transition:border-color .3s,box-shadow .3s;}
+.form-input::placeholder,.form-textarea::placeholder{color:var(--dim);}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--blue-b);box-shadow:0 0 0 3px var(--blue-d);}
+.form-select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 0l6 8 6-8z' fill='%234E6580'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;}
+.form-input-icon{position:relative;}
+.form-input-icon i{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--dim);font-size:13px;}
+.form-input-icon .form-input{padding-left:42px;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.input-hint{font-size:11px;color:var(--dim);margin-top:5px;}
+
+/* Password strength */
+.pw-strength{margin-top:8px;}
+.pw-bars{display:flex;gap:4px;margin-bottom:4px;}
+.pw-bar{flex:1;height:3px;border-radius:2px;background:var(--dim2);transition:background .3s;}
+.pw-bar.weak{background:var(--red,#EF4444);}
+.pw-bar.medium{background:var(--amber);}
+.pw-bar.strong{background:var(--green);}
+.pw-label{font-size:11px;color:var(--dim);}
+
+/* Terms */
+.terms-row{display:flex;align-items:flex-start;gap:11px;margin-bottom:20px;margin-top:4px;}
+.checkbox{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--bdr2);background:none;cursor:pointer;flex-shrink:0;margin-top:1px;appearance:none;transition:all .3s;}
+.checkbox:checked{background:var(--blue);border-color:var(--blue);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='8'%3E%3Cpath d='M1 4l3 3 5-6' stroke='white' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center;}
+.terms-text{font-size:12.5px;color:var(--dim);line-height:1.6;}
+.terms-text a{color:var(--blue);}
+
+/* Buttons */
+.btn-primary{width:100%;padding:14px;border-radius:13px;background:var(--blue);color:#fff;font-family:var(--fb);font-size:14px;font-weight:700;cursor:pointer;border:none;display:flex;align-items:center;justify-content:center;gap:9px;transition:all .3s;box-shadow:0 0 24px rgba(59,130,246,.28);}
+.btn-primary:hover{box-shadow:0 0 40px rgba(59,130,246,.45);transform:translateY(-1px);}
+.btn-primary:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+.btn-secondary{width:100%;padding:12px;border-radius:12px;background:none;color:var(--w2);font-family:var(--fb);font-size:13.5px;font-weight:600;cursor:pointer;border:1px solid var(--bdr2);transition:all .3s;margin-top:10px;}
+.btn-secondary:hover{border-color:var(--bdr2);color:var(--w);}
+.divider{display:flex;align-items:center;gap:12px;margin:20px 0;}
+.divider span{font-size:12px;color:var(--dim);white-space:nowrap;}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--bdr);}
+.signin-link{text-align:center;font-size:13px;color:var(--dim);margin-top:18px;}
+.signin-link a{color:var(--blue);}
+
+/* Success screen */
+.success-screen{display:none;text-align:center;padding:40px 0;}
+.success-screen.active{display:block;}
+.success-icon{width:80px;height:80px;border-radius:50%;background:var(--green-d);border:2px solid var(--green-b);display:flex;align-items:center;justify-content:center;margin:0 auto 22px;font-size:32px;color:var(--green);}
+
+/* Mobile top nav */
+.mob-top{display:none;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--bdr);margin-bottom:32px;}
+@media(max-width:1024px){.mob-top{display:flex;}}
+</style>
+</head>
+<body>
+
+<!-- LEFT PANEL -->
+<div class="left">
+  <div class="l-bg"></div>
+  <div class="l-logo"><a href="index.html">AttachHub<span class="dot">.</span></a></div>
+  <div class="l-title">Join 1,240+ students who found their placement through AttachHub.</div>
+  <div class="l-sub">The easiest way to find, apply for, and manage your industrial attachment in Bamenda. Free for students. Takes 2 minutes to set up.</div>
+  <div class="trust-items">
+    <div class="trust-item">
+      <div class="trust-icon ti-blue"><i class="fas fa-search"></i></div>
+      <div class="trust-body">
+        <div class="tt">Browse 120+ verified companies</div>
+        <div class="td">Every company on AttachHub is verified and currently accepting interns from your department.</div>
+      </div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon ti-green"><i class="fas fa-chart-line"></i></div>
+      <div class="trust-body">
+        <div class="tt">Track your application in real time</div>
+        <div class="td">See the moment your status changes — Pending, Reviewed, Accepted. No more uncertainty.</div>
+      </div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon ti-amber"><i class="fas fa-file-alt"></i></div>
+      <div class="trust-body">
+        <div class="tt">Submit reports digitally</div>
+        <div class="td">Weekly attachment reports go directly to your supervisor on the platform. No printing, no manual delivery.</div>
+      </div>
+    </div>
+  </div>
+  <div class="l-bottom">
+    <div class="social-proof">
+      <div class="sp-avatars">
+        <div class="sp-av" style="background:var(--blue-d);border-color:var(--bg2);color:var(--blue)">JN</div>
+        <div class="sp-av" style="background:var(--green-d);border-color:var(--bg2);color:var(--green)">AF</div>
+        <div class="sp-av" style="background:var(--ambd);border-color:var(--bg2);color:var(--amber)">BT</div>
+        <div class="sp-av" style="background:rgba(139,92,246,.12);border-color:var(--bg2);color:#8B5CF6">MN</div>
+      </div>
+      <div class="sp-text"><strong>240+ students</strong> registered this semester. Join them.</div>
+    </div>
+  </div>
+</div>
+
+<!-- RIGHT PANEL -->
+<div class="right">
+  <div class="form-wrap">
+
+    <!-- Mobile top -->
+    <div class="mob-top">
+      <a href="index.html" style="font-family:var(--fh);font-size:20px;font-weight:800;color:var(--w)">AttachHub<span style="color:var(--blue)">.</span></a>
+      <a href="index.html" style="font-size:12px;color:var(--dim)">Back to home</a>
+    </div>
+
+    <!-- Step indicator -->
+    <div class="steps-indicator" id="steps-bar">
+      <div class="step-dot">
+        <div class="s-circle s-active" id="s1">1</div>
+        <span class="s-label active" id="sl1">Choose role</span>
+      </div>
+      <div class="s-line" id="line1"></div>
+      <div class="step-dot">
+        <div class="s-circle s-pending" id="s2">2</div>
+        <span class="s-label" id="sl2">Your details</span>
+      </div>
+      <div class="s-line" id="line2"></div>
+      <div class="step-dot">
+        <div class="s-circle s-pending" id="s3">3</div>
+        <span class="s-label" id="sl3">Account set</span>
+      </div>
+    </div>
+
+    <!-- STEP 1 — ROLE SELECT -->
+    <div class="form-section active" id="step1">
+      <div class="form-header">
+        <div class="fh-tag">Step 1 of 3</div>
+        <div class="fh-title">Who are you?</div>
+        <div class="fh-sub">Select your role to get the right experience. You can always switch later.</div>
+      </div>
+
+      <div class="role-grid">
+        <div class="role-card" id="rc-student" onclick="selectRole('student')">
+          <div class="rc-icon rc-i-blue"><i class="fas fa-user-graduate"></i></div>
+          <div class="rc-body">
+            <div class="rc-name">Student</div>
+            <div class="rc-desc">Browse companies, apply for slots, submit weekly reports, track placement status</div>
+          </div>
+          <div class="rc-check" id="check-student"></div>
+        </div>
+        <div class="role-card green" id="rc-company" onclick="selectRole('company')">
+          <div class="rc-icon rc-i-green"><i class="fas fa-building"></i></div>
+          <div class="rc-body">
+            <div class="rc-name">Company / Organisation</div>
+            <div class="rc-desc">Post internship slots, review applicants, confirm placements, review intern reports</div>
+          </div>
+          <div class="rc-check" id="check-company"></div>
+        </div>
+        <div class="role-card amber" id="rc-supervisor" onclick="selectRole('supervisor')">
+          <div class="rc-icon rc-i-amber"><i class="fas fa-chalkboard-teacher"></i></div>
+          <div class="rc-body">
+            <div class="rc-name">Supervisor / Lecturer</div>
+            <div class="rc-desc">Assign students, monitor placement progress, review reports, export departmental data</div>
+          </div>
+          <div class="rc-check" id="check-supervisor"></div>
+        </div>
+      </div>
+
+      <div class="role-desc-box" id="role-desc-box">
+        <div class="rdb-title" id="rdb-title">As a student you can:</div>
+        <ul class="rdb-list" id="rdb-list"></ul>
+      </div>
+
+      <button class="btn-primary" id="btn-next1" onclick="goStep2()" disabled>
+        Continue <i class="fas fa-arrow-right" style="font-size:11px"></i>
+      </button>
+      <div class="signin-link">Already have an account? <a href="#">Sign in here</a></div>
+    </div>
+
+    <!-- STEP 2 — DETAILS -->
+    <div class="form-section" id="step2">
+      <div class="form-header">
+        <div class="fh-tag">Step 2 of 3</div>
+        <div class="fh-title" id="s2-title">Create your account</div>
+        <div class="fh-sub">Fill in your details below. This takes about 60 seconds.</div>
+      </div>
+
+      <!-- STUDENT FORM -->
+      <div id="student-fields">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input type="text" class="form-input" placeholder="First name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name</label>
+            <input type="text" class="form-input" placeholder="Last name">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <div class="form-input-icon">
+            <i class="fas fa-envelope"></i>
+            <input type="email" class="form-input" placeholder="your.email@email.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Student ID</label>
+          <input type="text" class="form-input" placeholder="e.g. UBA2021CE001">
+          <div class="input-hint">Your registration number as assigned by your university</div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">University</label>
+            <select class="form-select form-input">
+              <option value="">Select university</option>
+              <option>University of Bamenda</option>
+              <option>CATUC Bamenda</option>
+              <option>Other (Bamenda)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Department</label>
+            <select class="form-select form-input">
+              <option value="">Select department</option>
+              <option>Computer Engineering</option>
+              <option>Electrical Engineering</option>
+              <option>Civil Engineering</option>
+              <option>Finance &amp; Accounting</option>
+              <option>Computer Networks</option>
+              <option>Software Engineering</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Academic Level</label>
+          <select class="form-select form-input">
+            <option value="">Select your current level</option>
+            <option>Level 1 (HND 1 / Year 1)</option>
+            <option>Level 2 (HND 2 / Year 2)</option>
+            <option>Level 3 (BSc Year 1)</option>
+            <option>Level 4 (BSc Year 2)</option>
+            <option>Level 5 (BSc Year 3)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div class="form-input-icon">
+            <i class="fas fa-lock"></i>
+            <input type="password" class="form-input" placeholder="Create a strong password" id="pw-input" oninput="checkPw(this.value)">
+          </div>
+          <div class="pw-strength">
+            <div class="pw-bars">
+              <div class="pw-bar" id="pb1"></div>
+              <div class="pw-bar" id="pb2"></div>
+              <div class="pw-bar" id="pb3"></div>
+              <div class="pw-bar" id="pb4"></div>
+            </div>
+            <div class="pw-label" id="pw-label">Enter at least 8 characters</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMPANY FORM -->
+      <div id="company-fields" style="display:none">
+        <div class="form-group">
+          <label class="form-label">Company / Organisation Name</label>
+          <input type="text" class="form-input" placeholder="Legal company name">
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Industry</label>
+            <select class="form-select form-input">
+              <option value="">Select industry</option>
+              <option>Telecommunications</option>
+              <option>Banking &amp; Finance</option>
+              <option>Software &amp; IT</option>
+              <option>Engineering</option>
+              <option>Healthcare</option>
+              <option>Manufacturing</option>
+              <option>Education</option>
+              <option>Government / NGO</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Company Size</label>
+            <select class="form-select form-input">
+              <option value="">Select size</option>
+              <option>1–10 employees</option>
+              <option>11–50 employees</option>
+              <option>51–200 employees</option>
+              <option>200+ employees</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Location in Bamenda</label>
+          <input type="text" class="form-input" placeholder="e.g. Up Station, Bamenda">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Contact Person Full Name</label>
+          <input type="text" class="form-input" placeholder="HR manager or contact name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Contact Email</label>
+          <div class="form-input-icon">
+            <i class="fas fa-envelope"></i>
+            <input type="email" class="form-input" placeholder="hr@company.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div class="form-input-icon">
+            <i class="fas fa-lock"></i>
+            <input type="password" class="form-input" placeholder="Create a strong password">
+          </div>
+        </div>
+      </div>
+
+      <!-- SUPERVISOR FORM -->
+      <div id="supervisor-fields" style="display:none">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Title</label>
+            <select class="form-select form-input">
+              <option value="">Select</option>
+              <option>Dr.</option>
+              <option>Prof.</option>
+              <option>Mr.</option>
+              <option>Mrs.</option>
+              <option>Ms.</option>
+              <option>Eng.</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-input" placeholder="Full name">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Institutional Email</label>
+          <div class="form-input-icon">
+            <i class="fas fa-envelope"></i>
+            <input type="email" class="form-input" placeholder="name@uba.cm">
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">University</label>
+            <select class="form-select form-input">
+              <option value="">Select</option>
+              <option>University of Bamenda</option>
+              <option>CATUC Bamenda</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Department</label>
+            <select class="form-select form-input">
+              <option value="">Select</option>
+              <option>Computer Engineering</option>
+              <option>Electrical Engineering</option>
+              <option>Civil Engineering</option>
+              <option>Finance &amp; Accounting</option>
+              <option>Computer Networks</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Staff ID / Employee Number</label>
+          <input type="text" class="form-input" placeholder="Your institutional staff ID">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div class="form-input-icon">
+            <i class="fas fa-lock"></i>
+            <input type="password" class="form-input" placeholder="Create a strong password">
+          </div>
+        </div>
+      </div>
+
+      <div class="terms-row">
+        <input type="checkbox" class="checkbox" id="terms" checked>
+        <label for="terms" class="terms-text">I agree to the <a href="#">Terms of Use</a> and <a href="#">Privacy Policy</a>. I confirm that the information provided is accurate and I am authorised to use this platform in my stated capacity.</label>
+      </div>
+      <button class="btn-primary" onclick="goStep3()">
+        Create My Account <i class="fas fa-arrow-right" style="font-size:11px"></i>
+      </button>
+      <button class="btn-secondary" onclick="goStep1()">
+        <i class="fas fa-arrow-left" style="font-size:10px"></i> Back
+      </button>
+    </div>
+
+    <!-- STEP 3 — SUCCESS -->
+    <div class="form-section" id="step3">
+      <div class="success-screen active">
+        <div class="success-icon"><i class="fas fa-check"></i></div>
+        <div style="font-family:var(--fh);font-size:28px;font-weight:800;margin-bottom:10px" id="success-title">You're all set!</div>
+        <div style="font-size:14px;color:var(--w2);line-height:1.82;margin-bottom:32px;max-width:380px;margin-left:auto;margin-right:auto" id="success-sub">Your account has been created. You can now browse companies and apply for internship slots directly through AttachHub.</div>
+        <div style="display:flex;flex-direction:column;gap:12px;max-width:340px;margin:0 auto">
+          <a href="companies.html" class="btn-primary" style="text-decoration:none;justify-content:center">
+            <i class="fas fa-search"></i> Browse Companies Now
+          </a>
+          <a href="index.html" class="btn-secondary" style="text-decoration:none;justify-content:center;display:flex;align-items:center;gap:8px">
+            Back to Homepage
+          </a>
+        </div>
+        <div style="margin-top:28px;font-size:11.5px;color:var(--dim);line-height:1.6">
+          Note: This is a demo interface. Full account functionality including email verification and database storage will be activated once the backend is connected.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+let selectedRole = null;
+
+const roleData = {
+  student: {
+    label: 'As a student you can:',
+    items: ['Browse and filter 120+ verified companies by industry, department, and available slots','Apply directly to any company in under 2 minutes — no manual letters or office visits','Track your application status in real time — Pending, Reviewed, Accepted, or Declined','Submit weekly attachment reports digitally and receive supervisor feedback online'],
+    color: 'var(--blue)',
+    title: 'Create your student account'
+  },
+  company: {
+    label: 'As a company you can:',
+    items: ['Post internship slots and specify which departments you are hiring from','Review student profiles, academic levels, and cover letters before accepting anyone','Confirm or decline applicants with one click — students are notified instantly','Receive and comment on weekly intern reports submitted directly on the platform'],
+    color: 'var(--green)',
+    title: 'Register your company'
+  },
+  supervisor: {
+    label: 'As a supervisor you can:',
+    items: ['View all students under your supervision and their assigned host companies on one dashboard','Assign students to approved companies and confirm placement readiness','Monitor weekly report submission status in real time — colour-coded by progress','Export full placement summaries and report logs for departmental records'],
+    color: 'var(--amber)',
+    title: 'Create your supervisor account'
+  }
+};
+
+function selectRole(role) {
+  selectedRole = role;
+  document.querySelectorAll('.role-card').forEach(c => c.classList.remove('selected'));
+  document.getElementById('rc-' + role).classList.add('selected');
+  document.querySelectorAll('.rc-check').forEach(c => c.innerHTML = '');
+  document.getElementById('check-' + role).innerHTML = '<i class="fas fa-check"></i>';
+
+  const rd = roleData[role];
+  document.getElementById('rdb-title').textContent = rd.label;
+  document.getElementById('rdb-list').innerHTML = rd.items.map(i => `<li>${i}</li>`).join('');
+  document.getElementById('role-desc-box').style.borderColor = rd.color;
+  document.getElementById('role-desc-box').style.background = rd.color.replace('var', '').replace('(', '').replace(')', '').trim().startsWith('#') ? rd.color + '11' : 'var(--blue-d)';
+  document.getElementById('rdb-title').style.color = rd.color;
+  document.getElementById('role-desc-box').classList.add('visible');
+  document.getElementById('btn-next1').disabled = false;
+}
+
+function goStep2() {
+  if (!selectedRole) return;
+  document.getElementById('step1').classList.remove('active');
+  document.getElementById('step2').classList.add('active');
+  document.getElementById('s2-title').textContent = roleData[selectedRole].title;
+  ['student-fields','company-fields','supervisor-fields'].forEach(id => document.getElementById(id).style.display = 'none');
+  document.getElementById(selectedRole + '-fields').style.display = 'block';
+  document.getElementById('s1').className = 's-circle s-done';
+  document.getElementById('s1').innerHTML = '<i class="fas fa-check" style="font-size:10px"></i>';
+  document.getElementById('sl1').classList.remove('active');
+  document.getElementById('s2').className = 's-circle s-active';
+  document.getElementById('sl2').classList.add('active');
+  document.getElementById('line1').classList.add('done');
+}
+
+function goStep1() {
+  document.getElementById('step2').classList.remove('active');
+  document.getElementById('step1').classList.add('active');
+  document.getElementById('s1').className = 's-circle s-active';
+  document.getElementById('s1').textContent = '1';
+  document.getElementById('sl1').classList.add('active');
+  document.getElementById('s2').className = 's-circle s-pending';
+  document.getElementById('sl2').classList.remove('active');
+  document.getElementById('line1').classList.remove('done');
+}
+
+function goStep3() {
+  document.getElementById('step2').classList.remove('active');
+  document.getElementById('step3').classList.add('active');
+  document.getElementById('s2').className = 's-circle s-done';
+  document.getElementById('s2').innerHTML = '<i class="fas fa-check" style="font-size:10px"></i>';
+  document.getElementById('sl2').classList.remove('active');
+  document.getElementById('s3').className = 's-circle s-active';
+  document.getElementById('sl3').classList.add('active');
+  document.getElementById('line2').classList.add('done');
+
+  if (selectedRole === 'company') {
+    document.getElementById('success-title').textContent = 'Company registered!';
+    document.getElementById('success-sub').textContent = 'Your company profile has been created. A verification email has been sent to confirm your details. Once verified, you can post your internship slots.';
+  } else if (selectedRole === 'supervisor') {
+    document.getElementById('success-title').textContent = 'Supervisor account created!';
+    document.getElementById('success-sub').textContent = 'Your account is under review by the department administrator. You will receive access confirmation within 24 hours. Once confirmed, your student dashboard will be activated.';
+  }
+}
+
+function checkPw(val) {
+  const bars = ['pb1','pb2','pb3','pb4'];
+  const label = document.getElementById('pw-label');
+  bars.forEach(id => { document.getElementById(id).className = 'pw-bar'; });
+  if (val.length === 0) { label.textContent = 'Enter at least 8 characters'; return; }
+  let score = 0;
+  if (val.length >= 8) score++;
+  if (/[A-Z]/.test(val)) score++;
+  if (/[0-9]/.test(val)) score++;
+  if (/[^a-zA-Z0-9]/.test(val)) score++;
+  const cls = score <= 1 ? 'weak' : score === 2 ? 'medium' : 'strong';
+  const labels = ['Weak','Fair','Strong','Very strong'];
+  for (let i = 0; i < score; i++) document.getElementById(bars[i]).classList.add(cls);
+  label.textContent = ['Too short','Weak password','Good password','Strong password','Very strong'][score];
+}
+</script>
+</body>
+</html>
